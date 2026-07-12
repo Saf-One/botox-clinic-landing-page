@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Beleza Natural | Aesthetic Clinic</title>
+<meta name="description" content="Clínica de estética especializada em procedimentos com botox e preenchimentos. Agende sua consulta em nossa clínica.">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CONFIG — Edit these values to personalize the site
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+const CONFIG = {
+  // Business
+  name: 'Beleza Natural',
+  namePart2: 'Natural',
+  nameAccent: 'Beleza',
+
+  // WhatsApp (country code + number, no + or spaces)
+  whatsapp: '5511999999999',
+
+  // Contact
+  phone: '(11) 99999-9999',
+  phoneEn: '+55 11 99999-9999',
+  email: 'contato@beleza-natural.com.br',
+  emailEn: 'contact@beleza-natural.com.br',
+
+  // Address
+  address: 'Rua Augusta, 1500 - Consolação<br>São Paulo - SP, 01304-001',
+  addressEn: 'Rua Augusta, 1500 - Consolação<br>São Paulo - SP, Brazil',
+
+  // Hours
+  hours: 'Seg-Sex: 9h - 19h | Sáb: 9h - 14h',
+  hoursEn: 'Mon-Fri: 9am - 7pm | Sat: 9am - 2pm',
+
+  // YouTube video IDs (replace with your clinic videos)
+  youtubeVideos: ['A2BGV-oN7HQ', '9hFzvytnGqM'],
+
+  // Form endpoint (sign up at https://formspree.io for a free ID)
+  formAction: 'https://formspree.io/f/YOUR_FORM_ID_HERE',
+
+  // Social media URLs
+  social: {
+    instagram: '#',
+    facebook: '#',
+    youtube: '#',
+    tiktok: '#'
+  },
+
+  // Google Maps embed URL (optional)
+  mapSrc: '',
+
+  // Footer
+  year: new Date().getFullYear()
+};
+</script>
+
+<style>
+/* ponytail: single CSS block, no preprocessor, no framework */
+:root {
+  --primary: #b8877a;
+  --primary-dark: #8e6b60;
+  --accent: #5ba3a0;
+  --bg: #faf6f4;
+  --bg-white: #ffffff;
+  --text: #2d2a28;
+  --text-light: #7a7270;
+  --border: #e8e0dc;
+  --shadow: 0 2px 20px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.6; }
+a { color: var(--primary-dark); text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Language toggle */
+[lang="en"] { display: none; }
+body.en [lang="pt"] { display: none; }
+body.en [lang="en"] { display: revert; }
+.lang-btn { cursor: pointer; padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-white); font-size: 0.85rem; transition: all 0.2s; }
+.lang-btn:hover, .lang-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.lang-btn.active { background: var(--primary); color: #fff; }
+
+/* Header */
+header { background: var(--bg-white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 14px 0; }
+header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+#logo-text { font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+#logo-text span { color: var(--accent); }
+nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+nav a { padding: 6px 14px; border-radius: 20px; font-size: 0.9rem; transition: background 0.2s; }
+nav a:hover { background: var(--bg); }
+.lang-switch { display: flex; gap: 4px; margin-left: 8px; }
+
+/* Sections */
+section { padding: 70px 0; }
+section:nth-child(even) { background: var(--bg-white); }
+.section-title { font-size: 2rem; margin-bottom: 8px; color: var(--primary-dark); }
+.section-sub { color: var(--text-light); margin-bottom: 40px; font-size: 1.05rem; max-width: 600px; }
+.text-center { text-align: center; }
+.text-center .section-sub { margin-left: auto; margin-right: auto; }
+
+/* Hero */
+.hero { min-height: 80vh; display: flex; align-items: center; background: linear-gradient(135deg, var(--bg) 0%, #f0eae6 100%); }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; margin-bottom: 16px; }
+.hero h1 span { color: var(--primary); }
+.hero p { font-size: 1.1rem; color: var(--text-light); max-width: 540px; margin-bottom: 30px; }
+.btn { display: inline-block; padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 1rem; transition: all 0.2s; border: none; cursor: pointer; text-align: center; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-image { margin-top: 30px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+
+/* Services */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.service-card { background: var(--bg-white); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: transform 0.2s; }
+.service-card:hover { transform: translateY(-3px); }
+.service-icon { font-size: 2rem; margin-bottom: 12px; }
+.service-card h3 { margin-bottom: 8px; color: var(--primary-dark); }
+.service-card p { color: var(--text-light); font-size: 0.95rem; }
+
+/* Gallery */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.gallery-item { aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; background: var(--border); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.gallery-item:hover img { transform: scale(1.03); }
+
+/* Videos */
+.videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius); background: #000; }
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/* Testimonials */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.testimonial-card { background: var(--bg); border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); }
+.testimonial-text { font-style: italic; margin-bottom: 14px; color: var(--text); }
+.testimonial-author { font-weight: 600; color: var(--primary-dark); }
+.testimonial-stars { color: #e8b84b; font-size: 1.1rem; }
+
+/* Booking */
+.booking-options { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+@media (max-width: 700px) { .booking-options { grid-template-columns: 1fr; } }
+.booking-card { background: var(--bg); border-radius: var(--radius); padding: 30px; border: 1px solid var(--border); }
+.booking-card h3 { margin-bottom: 14px; }
+.booking-card p { color: var(--text-light); margin-bottom: 20px; font-size: 0.95rem; }
+.btn-whatsapp { background: #25D366; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+.btn-whatsapp:hover { background: #1da851; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+@media (max-width: 700px) { .contact-grid { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 4px; font-weight: 500; font-size: 0.9rem; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: var(--font); font-size: 0.95rem; background: var(--bg-white); transition: border 0.2s; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+.contact-row { display: flex; gap: 12px; align-items: flex-start; }
+.contact-icon { font-size: 1.3rem; min-width: 30px; }
+.contact-row p { color: var(--text-light); font-size: 0.95rem; }
+#map-placeholder { background: var(--border); border-radius: var(--radius); height: 240px; display: flex; align-items: center; justify-content: center; color: var(--text-light); flex-direction: column; }
+
+/* Footer */
+footer { background: var(--text); color: #ccc; padding: 40px 0; text-align: center; font-size: 0.9rem; }
+footer a { color: var(--accent); }
+footer .social-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+#footer-year { color: #888; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  header .container { flex-direction: column; }
+  nav { justify-content: center; }
+  .hero { min-height: 60vh; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+<div class="container">
+  <div id="logo-text"></div>
+  <nav>
+    <a href="#servicos" lang="pt">Serviços</a>
+    <a href="#services" lang="en">Services</a>
+    <a href="#galeria" lang="pt">Galeria</a>
+    <a href="#gallery" lang="en">Gallery</a>
+    <a href="#videos" lang="pt">Vídeos</a>
+    <a href="#videos" lang="en">Videos</a>
+    <a href="#depoimentos" lang="pt">Depoimentos</a>
+    <a href="#testimonials" lang="en">Testimonials</a>
+    <a href="#contato" lang="pt">Contato</a>
+    <a href="#contact" lang="en">Contact</a>
+    <a href="#agendamento" lang="pt" style="background:var(--primary);color:#fff;">Agendar</a>
+    <a href="#booking" lang="en" style="background:var(--primary);color:#fff;">Book Now</a>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('pt')" id="lang-pt">PT</button>
+      <button class="lang-btn" onclick="setLang('en')" id="lang-en">EN</button>
+    </div>
+  </nav>
+</div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+<div class="container">
+  <div lang="pt">
+    <h1>Sua beleza <span>natural</span> em boas mãos</h1>
+    <p>Clínica especializada em procedimentos estéticos com botox, preenchimentos e rejuvenescimento facial. Resultados naturais com segurança e excelência.</p>
+    <div class="hero-actions">
+      <a href="#agendamento" class="btn btn-primary">Agende sua Consulta</a>
+      <a href="#servicos" class="btn btn-outline">Nossos Serviços</a>
+    </div>
+  </div>
+  <div lang="en">
+    <h1>Your <span>natural</span> beauty in good hands</h1>
+    <p>Specialized clinic in aesthetic procedures with botox, fillers, and facial rejuvenation. Natural results with safety and excellence.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn btn-primary">Book Your Appointment</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="images/clinic1.svg" alt="Clínica" style="width:100%;height:400px;object-fit:cover;">
+  </div>
+</div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="servicos" lang="pt">
+<div class="container">
+  <h2 class="section-title text-center">Nossos Serviços</h2>
+  <p class="section-sub text-center">Procedimentos realizados por profissionais qualificados com foco em resultados naturais.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">💉</div><h3>Toxina Botulínica (Botox)</h3><p>Suaviza rugas e linhas de expressão no rosto. Resultado natural que dura de 4 a 6 meses. Procedimento rápido com mínima recuperação.</p></div>
+    <div class="service-card"><div class="service-icon">✨</div><h3>Preenchimento Facial</h3><p>Ácido hialurônico para restaurar volume, definir contornos e hidratar a pele. Lábios, olheiras, bigode chinês e muito mais.</p></div>
+    <div class="service-card"><div class="service-icon">🌟</div><h3>Rejuvenescimento Facial</h3><p>Combinação de técnicas para revitalizar a pele: peelings, laser, microagulhamento e bioestimuladores como Sculptra.</p></div>
+    <div class="service-card"><div class="service-icon">🔄</div><h3>Bioestimuladores de Colágeno</h3><p>Estimula a produção natural de colágeno para firmeza e sustentação da pele. Resultados progressivos e duradouros.</p></div>
+    <div class="service-card"><div class="service-icon">💎</div><h3>Harmonização Facial</h3><p>Protocolo completo de procedimentos para equilíbrio e harmonia dos traços faciais. Plano personalizado para cada paciente.</p></div>
+    <div class="service-card"><div class="service-icon">🌿</div><h3>Tratamentos Capilares</h3><p>Terapias para queda capilar com microinfusão de medicamentos na pele (MMP) e bioestimuladores no couro cabeludo.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="services" lang="en">
+<div class="container">
+  <h2 class="section-title text-center">Our Services</h2>
+  <p class="section-sub text-center">Procedures performed by qualified professionals focused on natural results.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">💉</div><h3>Botulinum Toxin (Botox)</h3><p>Smooths wrinkles and expression lines on the face. Natural results lasting 4-6 months. Quick procedure with minimal recovery.</p></div>
+    <div class="service-card"><div class="service-icon">✨</div><h3>Dermal Fillers</h3><p>Hyaluronic acid to restore volume, define contours, and hydrate skin. Lips, tear troughs, nasolabial folds, and more.</p></div>
+    <div class="service-card"><div class="service-icon">🌟</div><h3>Facial Rejuvenation</h3><p>Combined techniques to revitalize skin: peels, laser, microneedling, and biostimulators like Sculptra.</p></div>
+    <div class="service-card"><div class="service-icon">🔄</div><h3>Collagen Biostimulators</h3><p>Stimulates natural collagen production for firmer, more lifted skin. Progressive and long-lasting results.</p></div>
+    <div class="service-card"><div class="service-icon">💎</div><h3>Facial Harmonization</h3><p>Complete protocol of procedures for balanced, harmonious facial features. Customized plan for each patient.</p></div>
+    <div class="service-card"><div class="service-icon">🌿</div><h3>Hair Treatments</h3><p>Hair loss therapies using micro-infusion of medication into the skin (MMP) and biostimulators on the scalp.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="galeria" lang="pt">
+<div class="container">
+  <h2 class="section-title text-center">Galeria</h2>
+  <p class="section-sub text-center">Veja resultados reais dos nossos procedimentos.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="images/beauty1.svg" alt="Nossa clínica"></div>
+    <div class="gallery-item"><img src="images/treatment1.svg" alt="Sala de tratamento"></div>
+    <div class="gallery-item"><img src="images/clinic2.svg" alt="Ambiente acolhedor"></div>
+    <div class="gallery-item"><img src="images/clinic1.svg" alt="Equipamentos modernos"></div>
+    <div class="gallery-item"><img src="images/team1.svg" alt="Nossa equipe"></div>
+    <div class="gallery-item"><img src="images/beauty1.svg" alt="Resultados"></div>
+  </div>
+</div>
+</section>
+
+<section id="gallery" lang="en">
+<div class="container">
+  <h2 class="section-title text-center">Gallery</h2>
+  <p class="section-sub text-center">See real results from our procedures.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="images/beauty1.svg" alt="Our clinic"></div>
+    <div class="gallery-item"><img src="images/treatment1.svg" alt="Treatment room"></div>
+    <div class="gallery-item"><img src="images/clinic2.svg" alt="Welcoming space"></div>
+    <div class="gallery-item"><img src="images/clinic1.svg" alt="Modern equipment"></div>
+    <div class="gallery-item"><img src="images/team1.svg" alt="Our team"></div>
+    <div class="gallery-item"><img src="images/beauty1.svg" alt="Results"></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== VIDEOS ===== -->
+<section id="videos">
+<div class="container">
+  <h2 class="section-title text-center" lang="pt">Vídeos Explicativos</h2>
+  <h2 class="section-title text-center" lang="en">Explainer Videos</h2>
+  <p class="section-sub text-center" lang="pt">Assista e tire suas dúvidas sobre os procedimentos.</p>
+  <p class="section-sub text-center" lang="en">Watch and learn about our procedures.</p>
+  <div class="videos-grid" id="video-container"></div>
+  <p style="text-align:center;margin-top:12px;color:var(--text-light);font-size:0.85rem;" lang="pt">🔗 <a href="#" id="yt-link-pt">Veja mais vídeos no nosso canal do YouTube</a></p>
+  <p style="text-align:center;margin-top:12px;color:var(--text-light);font-size:0.85rem;" lang="en">🔗 <a href="#" id="yt-link-en">See more videos on our YouTube channel</a></p>
+</div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="depoimentos" lang="pt">
+<div class="container">
+  <h2 class="section-title text-center">Depoimentos</h2>
+  <p class="section-sub text-center">O que nossas pacientes dizem sobre nós.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Fiz botox com a Dra. Ana e o resultado ficou maravilhoso! Muito natural, ninguém percebeu que fiz procedimento, só me elogiaram."</p><p class="testimonial-author">— Maria S.</p></div>
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Clínica linda, equipe super acolhedora. Fiz preenchimento nos lábios e amei o resultado. Super recomendo!"</p><p class="testimonial-author">— Juliana M.</p></div>
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Ambiente profissional e confortável. A Dra. Carla explicou todo o procedimento com detalhes e o resultado superou minhas expectativas."</p><p class="testimonial-author">— Fernanda L.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="testimonials" lang="en">
+<div class="container">
+  <h2 class="section-title text-center">Testimonials</h2>
+  <p class="section-sub text-center">What our patients say about us.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"I had botox with Dr. Ana and the result was wonderful! Very natural, nobody noticed I had a procedure, just compliments."</p><p class="testimonial-author">— Maria S.</p></div>
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Beautiful clinic, very welcoming team. I had lip filler and loved the result. Highly recommend!"</p><p class="testimonial-author">— Julia M.</p></div>
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Professional and comfortable environment. Dr. Carla explained the entire procedure in detail and the result exceeded my expectations."</p><p class="testimonial-author">— Fernanda L.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== BOOKING ===== -->
+<section id="agendamento" lang="pt" style="background:var(--bg-white);">
+<div class="container">
+  <h2 class="section-title text-center">Agende sua Consulta</h2>
+  <p class="section-sub text-center">Escolha a forma mais prática para agendar seu horário.</p>
+  <div class="booking-options">
+    <div class="booking-card">
+      <h3>📱 WhatsApp</h3>
+      <p>Agende diretamente pelo WhatsApp. Respondemos em até 30 minutos durante o horário comercial.</p>
+      <a id="wa-link-pt" class="btn btn-whatsapp" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Fale Conosco no WhatsApp
+      </a>
+    </div>
+    <div class="booking-card">
+      <h3>📅 Agendamento Online</h3>
+      <p>Preencha o formulário abaixo e entraremos em contato para confirmar seu horário.</p>
+      <form name="booking-pt" method="POST" id="form-booking-pt">
+        <div class="form-group"><label>Nome completo</label><input type="text" name="nome" required placeholder="Seu nome"></div>
+        <div class="form-group"><label>Telefone / WhatsApp</label><input type="tel" name="telefone" required placeholder="(11) 99999-9999"></div>
+        <div class="form-group"><label>Procedimento de interesse</label><select name="procedimento"><option>Botox</option><option>Preenchimento Facial</option><option>Rejuvenescimento</option><option>Bioestimuladores</option><option>Harmonização Facial</option><option>Outro</option></select></div>
+        <div class="form-group"><label>Mensagem</label><textarea name="mensagem" rows="3" placeholder="Horário preferencial, dúvidas..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Solicitar Agendamento</button>
+      </form>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="booking" lang="en" style="background:var(--bg-white);">
+<div class="container">
+  <h2 class="section-title text-center">Book Your Appointment</h2>
+  <p class="section-sub text-center">Choose the most convenient way to schedule.</p>
+  <div class="booking-options">
+    <div class="booking-card">
+      <h3>📱 WhatsApp</h3>
+      <p>Book directly via WhatsApp. We respond within 30 minutes during business hours.</p>
+      <a id="wa-link-en" class="btn btn-whatsapp" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Message Us on WhatsApp
+      </a>
+    </div>
+    <div class="booking-card">
+      <h3>📅 Online Booking</h3>
+      <p>Fill out the form below and we'll contact you to confirm your appointment.</p>
+      <form name="booking-en" method="POST" id="form-booking-en">
+        <div class="form-group"><label>Full name</label><input type="text" name="name" required placeholder="Your name"></div>
+        <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" name="phone" required placeholder="+55 11 99999-9999"></div>
+        <div class="form-group"><label>Procedure of interest</label><select name="procedure"><option>Botox</option><option>Dermal Fillers</option><option>Facial Rejuvenation</option><option>Bioestimulators</option><option>Facial Harmonization</option><option>Other</option></select></div>
+        <div class="form-group"><label>Message</label><textarea name="message" rows="3" placeholder="Preferred time, questions..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Request Appointment</button>
+      </form>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contato" lang="pt">
+<div class="container">
+  <h2 class="section-title">Contato</h2>
+  <p class="section-sub">Estamos prontos para atender você.</p>
+  <div class="contact-grid">
+    <div>
+      <form name="contact-pt" method="POST" id="form-contact-pt">
+        <div class="form-group"><label>Nome</label><input type="text" name="nome" required placeholder="Seu nome"></div>
+        <div class="form-group"><label>E-mail</label><input type="email" name="email" required placeholder="seu@email.com"></div>
+        <div class="form-group"><label>Telefone</label><input type="tel" name="telefone" placeholder="(11) 99999-9999"></div>
+        <div class="form-group"><label>Mensagem</label><textarea name="mensagem" rows="4" required placeholder="Sua mensagem..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+      </form>
+    </div>
+    <div class="contact-info">
+      <div class="contact-row"><span class="contact-icon">📍</span><div><strong>Endereço</strong><p id="address-pt"></p></div></div>
+      <div class="contact-row"><span class="contact-icon">📞</span><div><strong>Telefone</strong><p id="phone-pt"></p></div></div>
+      <div class="contact-row"><span class="contact-icon">📧</span><div><strong>E-mail</strong><p id="email-pt"></p></div></div>
+      <div class="contact-row"><span class="contact-icon">🕐</span><div><strong>Horários</strong><p id="hours-pt"></p></div></div>
+      <div id="map-placeholder"><span style="font-size:2rem;">🗺️</span><span lang="pt">Mapa da clínica</span><span lang="en">Clinic map</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="contact" lang="en">
+<div class="container">
+  <h2 class="section-title">Contact</h2>
+  <p class="section-sub">We're ready to assist you.</p>
+  <div class="contact-grid">
+    <div>
+      <form name="contact-en" method="POST" id="form-contact-en">
+        <div class="form-group"><label>Name</label><input type="text" name="name" required placeholder="Your name"></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="you@email.com"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" name="phone" placeholder="+55 11 99999-9999"></div>
+        <div class="form-group"><label>Message</label><textarea name="message" rows="4" required placeholder="Your message..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+    <div class="contact-info">
+      <div class="contact-row"><span class="contact-icon">📍</span><div><strong>Address</strong><p id="address-en"></p></div></div>
+      <div class="contact-row"><span class="contact-icon">📞</span><div><strong>Phone</strong><p id="phone-en"></p></div></div>
+      <div class="contact-row"><span class="contact-icon">📧</span><div><strong>Email</strong><p id="email-en"></p></div></div>
+      <div class="contact-row"><span class="contact-icon">🕐</span><div><strong>Hours</strong><p id="hours-en"></p></div></div>
+      <div id="map-placeholder-en"><span style="font-size:2rem;">🗺️</span><span>Clinic map</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+<div class="container">
+  <div class="social-links" id="social-links">
+    <a href="#" aria-label="Instagram">📸 Instagram</a>
+    <a href="#" aria-label="Facebook">👍 Facebook</a>
+    <a href="#" aria-label="YouTube">🎬 YouTube</a>
+    <a href="#" aria-label="TikTok">🎵 TikTok</a>
+  </div>
+  <p>© <span id="footer-year"></span> <span id="footer-name"></span></p>
+</div>
+</footer>
+
+<script>
+/* ponytail: config-driven initialization, no framework */
+
+function setLang(lang) {
+  document.body.className = lang === 'en' ? 'en' : '';
+  document.querySelectorAll('.lang-btn').forEach(function(b) {
+    b.classList.toggle('active', b.id === 'lang-' + lang);
+  });
+  localStorage.setItem('lang', lang);
+}
+
+(function() {
+  var c = CONFIG;
+
+  // Logo
+  document.getElementById('logo-text').innerHTML = c.nameAccent + '<span>' + c.namePart2 + '</span>';
+
+  // WhatsApp links
+  var waURL = 'https://wa.me/' + c.whatsapp;
+  var waPT = document.getElementById('wa-link-pt');
+  var waEN = document.getElementById('wa-link-en');
+  if (waPT) waPT.href = waURL;
+  if (waEN) waEN.href = waURL;
+
+  // Form actions
+  var forms = ['form-booking-pt', 'form-booking-en', 'form-contact-pt', 'form-contact-en'];
+  forms.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.action = c.formAction;
+  });
+
+  // Contact details
+  document.getElementById('address-pt').innerHTML = c.address;
+  document.getElementById('address-en').innerHTML = c.addressEn;
+  document.getElementById('phone-pt').textContent = c.phone;
+  document.getElementById('phone-en').textContent = c.phoneEn;
+  document.getElementById('email-pt').textContent = c.email;
+  document.getElementById('email-en').textContent = c.emailEn;
+  document.getElementById('hours-pt').textContent = c.hours;
+  document.getElementById('hours-en').textContent = c.hoursEn;
+
+  // YouTube videos
+  var container = document.getElementById('video-container');
+  if (container && c.youtubeVideos.length) {
+    container.innerHTML = c.youtubeVideos.map(function(id) {
+      return '<div class="video-wrapper"><iframe src="https://www.youtube.com/embed/' + id + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+    }).join('');
+  }
+
+  // Social links
+  var s = c.social;
+  var socialEl = document.getElementById('social-links');
+  if (socialEl) {
+    var links = socialEl.querySelectorAll('a');
+    var keys = ['instagram', 'facebook', 'youtube', 'tiktok'];
+    links.forEach(function(a, i) {
+      if (i < keys.length && s[keys[i]]) a.href = s[keys[i]];
+    });
+  }
+
+  // YouTube channel link
+  var ytPT = document.getElementById('yt-link-pt');
+  var ytEN = document.getElementById('yt-link-en');
+  if (ytPT && s.youtube !== '#') ytPT.href = s.youtube;
+  if (ytEN && s.youtube !== '#') ytEN.href = s.youtube;
+
+  // Map
+  if (c.mapSrc) {
+    var mapPT = document.getElementById('map-placeholder');
+    var mapEN = document.getElementById('map-placeholder-en');
+    var mapHTML = '<iframe src="' + c.mapSrc + '" width="100%" height="240" style="border:0;border-radius:var(--radius);" allowfullscreen loading="lazy"></iframe>';
+    if (mapPT) mapPT.innerHTML = mapHTML;
+    if (mapEN) mapEN.innerHTML = mapHTML;
+  }
+
+  // Footer
+  document.getElementById('footer-year').textContent = c.year;
+  document.getElementById('footer-name').textContent = c.name;
+
+  // Restore saved language
+  var saved = localStorage.getItem('lang');
+  if (saved) setLang(saved);
+})();
+</script>
+
+</body>
+</html>
